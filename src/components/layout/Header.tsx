@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const Header = () => {
   const [cartItems] = useState(3); // Mock cart count
@@ -53,6 +54,7 @@ const Header = () => {
 
           {/* Actions */}
           <div className="flex items-center space-x-4">
+            <ThemeToggle />
             <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-foreground">
               <User className="h-5 w-5 mr-2" />
               Account

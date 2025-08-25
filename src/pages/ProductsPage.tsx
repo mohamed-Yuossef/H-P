@@ -18,6 +18,7 @@ const allProducts = [
     originalPrice: 29.99,
     image: "/placeholder.svg",
     category: "Hand Tools",
+    brand: "ProFlow",
     rating: 5,
     inStock: true,
     featured: true
@@ -30,6 +31,7 @@ const allProducts = [
     originalPrice: 199.99,
     image: "/placeholder.svg",
     category: "Faucets & Fixtures",
+    brand: "AquaMax",
     rating: 4,
     inStock: true,
     featured: true
@@ -41,6 +43,7 @@ const allProducts = [
     price: 89.99,
     image: "/placeholder.svg",
     category: "Pipes & Fittings",
+    brand: "PipeMaster",
     rating: 5,
     inStock: true
   },
@@ -51,6 +54,7 @@ const allProducts = [
     price: 34.99,
     image: "/placeholder.svg",
     category: "Valves & Controls",
+    brand: "FlowTech",
     rating: 4,
     inStock: true
   },
@@ -62,6 +66,7 @@ const allProducts = [
     originalPrice: 99.99,
     image: "/placeholder.svg",
     category: "Faucets & Fixtures",
+    brand: "HydroPro",
     rating: 4,
     inStock: false
   },
@@ -72,6 +77,7 @@ const allProducts = [
     price: 45.99,
     image: "/placeholder.svg",
     category: "Hand Tools",
+    brand: "ProFlow",
     rating: 5,
     inStock: true
   }
@@ -87,10 +93,20 @@ const categories = [
   "Safety Equipment"
 ];
 
+const brands = [
+  "All Brands",
+  "ProFlow",
+  "AquaMax",
+  "PipeMaster",
+  "FlowTech",
+  "HydroPro"
+];
+
 const ProductsPage = () => {
   const [products] = useState(allProducts);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Categories");
+  const [selectedBrand, setSelectedBrand] = useState("All Brands");
   const [sortBy, setSortBy] = useState("name");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [showFilters, setShowFilters] = useState(false);
@@ -101,11 +117,12 @@ const ProductsPage = () => {
     const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          product.description.toLowerCase().includes(searchTerm.toLowerCase());
     const matchesCategory = selectedCategory === "All Categories" || product.category === selectedCategory;
+    const matchesBrand = selectedBrand === "All Brands" || product.brand === selectedBrand;
     const matchesStock = !inStockOnly || product.inStock;
     const matchesPrice = (!priceRange.min || product.price >= parseFloat(priceRange.min)) &&
                         (!priceRange.max || product.price <= parseFloat(priceRange.max));
     
-    return matchesSearch && matchesCategory && matchesStock && matchesPrice;
+    return matchesSearch && matchesCategory && matchesBrand && matchesStock && matchesPrice;
   });
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
@@ -157,6 +174,20 @@ const ProductsPage = () => {
                 {categories.map((category) => (
                   <SelectItem key={category} value={category}>
                     {category}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+
+            {/* Brand Filter */}
+            <Select value={selectedBrand} onValueChange={setSelectedBrand}>
+              <SelectTrigger className="w-full lg:w-48">
+                <SelectValue placeholder="Select brand" />
+              </SelectTrigger>
+              <SelectContent>
+                {brands.map((brand) => (
+                  <SelectItem key={brand} value={brand}>
+                    {brand}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -251,6 +282,7 @@ const ProductsPage = () => {
                       onClick={() => {
                         setSearchTerm("");
                         setSelectedCategory("All Categories");
+                        setSelectedBrand("All Brands");
                         setPriceRange({ min: "", max: "" });
                         setInStockOnly(false);
                       }}
@@ -295,6 +327,7 @@ const ProductsPage = () => {
               onClick={() => {
                 setSearchTerm("");
                 setSelectedCategory("All Categories");
+                setSelectedBrand("All Brands");
                 setPriceRange({ min: "", max: "" });
                 setInStockOnly(false);
               }}
