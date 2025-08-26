@@ -7,81 +7,10 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Search, Filter, Grid3X3, List, SlidersHorizontal } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
+import productsData from "@/data/products.json";
 
-// Mock products data
-const allProducts = [
-  {
-    id: "1",
-    name: "Professional PVC Pipe Cutter",
-    description: "Heavy-duty pipe cutter for PVC pipes up to 2 inches",
-    price: 24.99,
-    originalPrice: 29.99,
-    image: "/placeholder.svg",
-    category: "Hand Tools",
-    brand: "ProFlow",
-    rating: 5,
-    inStock: true,
-    featured: true
-  },
-  {
-    id: "2",
-    name: "Chrome Kitchen Faucet with Pull-Down Sprayer",
-    description: "Modern single-handle kitchen faucet with commercial-grade sprayer",
-    price: 149.99,
-    originalPrice: 199.99,
-    image: "/placeholder.svg",
-    category: "Faucets & Fixtures",
-    brand: "AquaMax",
-    rating: 4,
-    inStock: true,
-    featured: true
-  },
-  {
-    id: "3",
-    name: "1/2 Inch Copper Pipe Fittings Set",
-    description: "Complete set of copper pipe fittings for residential plumbing",
-    price: 89.99,
-    image: "/placeholder.svg",
-    category: "Pipes & Fittings",
-    brand: "PipeMaster",
-    rating: 5,
-    inStock: true
-  },
-  {
-    id: "4",
-    name: "Ball Valve Shut-Off Kit",
-    description: "Professional-grade ball valve with easy shut-off mechanism",
-    price: 34.99,
-    image: "/placeholder.svg",
-    category: "Valves & Controls",
-    brand: "FlowTech",
-    rating: 4,
-    inStock: true
-  },
-  {
-    id: "5",
-    name: "Stainless Steel Bathroom Faucet",
-    description: "Brushed stainless steel single-handle bathroom faucet",
-    price: 79.99,
-    originalPrice: 99.99,
-    image: "/placeholder.svg",
-    category: "Faucets & Fixtures",
-    brand: "HydroPro",
-    rating: 4,
-    inStock: false
-  },
-  {
-    id: "6",
-    name: "Adjustable Pipe Wrench Set",
-    description: "Professional 3-piece adjustable pipe wrench set",
-    price: 45.99,
-    image: "/placeholder.svg",
-    category: "Hand Tools",
-    brand: "ProFlow",
-    rating: 5,
-    inStock: true
-  }
-];
+// Use products from JSON data
+const allProducts = productsData;
 
 const categories = [
   "All Categories",

@@ -3,6 +3,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShoppingCart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
+import { toast } from "sonner";
 
 interface ProductCardProps {
   id: string;
@@ -12,6 +14,7 @@ interface ProductCardProps {
   originalPrice?: number;
   image: string;
   category: string;
+  brand?: string;
   rating: number;
   inStock: boolean;
   featured?: boolean;
@@ -29,7 +32,20 @@ const ProductCard = ({
   inStock,
   featured = false
 }: ProductCardProps) => {
+  const { addToCart } = useCart();
   const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
+
+  const handleAddToCart = () => {
+    if (inStock) {
+      addToCart({
+        id,
+        name,
+        price,
+        image
+      });
+      toast.success("Added to cart!");
+    }
+  };
 
   return (
     <Card className="group hover:shadow-hover transition-all duration-300 bg-gradient-card border-muted/50 hover:border-primary/20">
@@ -108,6 +124,7 @@ const ProductCard = ({
           className="w-full" 
           disabled={!inStock}
           variant={inStock ? "default" : "secondary"}
+          onClick={handleAddToCart}
         >
           <ShoppingCart className="h-4 w-4 mr-2" />
           {inStock ? "Add to Cart" : "Out of Stock"}

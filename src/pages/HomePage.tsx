@@ -5,56 +5,10 @@ import CategoryGrid from "@/components/CategoryGrid";
 import ProductCard from "@/components/ProductCard";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-plumbing.jpg";
+import productsData from "@/data/products.json";
 
-// Mock featured products data
-const featuredProducts = [
-  {
-    id: "1",
-    name: "Professional PVC Pipe Cutter",
-    description: "Heavy-duty pipe cutter for PVC pipes up to 2 inches",
-    price: 24.99,
-    originalPrice: 29.99,
-    image: "/placeholder.svg",
-    category: "Hand Tools",
-    rating: 5,
-    inStock: true,
-    featured: true
-  },
-  {
-    id: "2", 
-    name: "Chrome Kitchen Faucet with Pull-Down Sprayer",
-    description: "Modern single-handle kitchen faucet with commercial-grade sprayer",
-    price: 149.99,
-    originalPrice: 199.99,
-    image: "/placeholder.svg",
-    category: "Faucets & Fixtures",
-    rating: 4,
-    inStock: true,
-    featured: true
-  },
-  {
-    id: "3",
-    name: "1/2 Inch Copper Pipe Fittings Set",
-    description: "Complete set of copper pipe fittings for residential plumbing",
-    price: 89.99,
-    image: "/placeholder.svg",
-    category: "Pipes & Fittings", 
-    rating: 5,
-    inStock: true,
-    featured: true
-  },
-  {
-    id: "4",
-    name: "Ball Valve Shut-Off Kit",
-    description: "Professional-grade ball valve with easy shut-off mechanism",
-    price: 34.99,
-    image: "/placeholder.svg",
-    category: "Valves & Controls",
-    rating: 4,
-    inStock: true,
-    featured: true
-  }
-];
+// Get featured products from JSON data
+const featuredProducts = productsData.filter(product => product.featured);
 
 const HomePage = () => {
   return (

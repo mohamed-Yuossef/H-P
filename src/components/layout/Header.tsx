@@ -5,9 +5,10 @@ import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { useCart } from "@/contexts/CartContext";
 
 const Header = () => {
-  const [cartItems] = useState(3); // Mock cart count
+  const { cart } = useCart();
 
   return (
     <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
@@ -59,15 +60,17 @@ const Header = () => {
               <User className="h-5 w-5 mr-2" />
               Account
             </Button>
-            <Button variant="ghost" size="sm" className="relative text-muted-foreground hover:text-foreground">
-              <ShoppingCart className="h-5 w-5 mr-2" />
-              Cart
-              {cartItems > 0 && (
-                <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-accent">
-                  {cartItems}
-                </Badge>
-              )}
-            </Button>
+            <Link to="/cart">
+              <Button variant="ghost" size="sm" className="relative text-muted-foreground hover:text-foreground">
+                <ShoppingCart className="h-5 w-5 mr-2" />
+                Cart
+                {cart.itemCount > 0 && (
+                  <Badge className="absolute -top-2 -right-2 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs bg-accent">
+                    {cart.itemCount}
+                  </Badge>
+                )}
+              </Button>
+            </Link>
           </div>
         </div>
 
