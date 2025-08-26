@@ -5,6 +5,7 @@ import { ShoppingCart, Star } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "@/contexts/CartContext";
 import { toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 interface ProductCardProps {
   id: string;
@@ -33,6 +34,7 @@ const ProductCard = ({
   featured = false
 }: ProductCardProps) => {
   const { addToCart } = useCart();
+  const { t } = useTranslation();
   const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
 
   const handleAddToCart = () => {
@@ -43,7 +45,7 @@ const ProductCard = ({
         price,
         image
       });
-      toast.success("Added to cart!");
+      toast.success(t('common.addedToCart'));
     }
   };
 
@@ -59,18 +61,18 @@ const ProductCard = ({
             />
             {featured && (
               <Badge className="absolute top-2 left-2 bg-accent">
-                Featured
+                {t('product.featured')}
               </Badge>
             )}
             {discount > 0 && (
               <Badge className="absolute top-2 right-2 bg-destructive">
-                {discount}% OFF
+                {discount}% {t('product.off')}
               </Badge>
             )}
             {!inStock && (
               <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
                 <Badge variant="secondary" className="bg-muted text-muted-foreground">
-                  Out of Stock
+                  {t('product.outOfStock')}
                 </Badge>
               </div>
             )}
@@ -127,7 +129,7 @@ const ProductCard = ({
           onClick={handleAddToCart}
         >
           <ShoppingCart className="h-4 w-4 mr-2" />
-          {inStock ? "Add to Cart" : "Out of Stock"}
+          {inStock ? t('product.addToCart') : t('product.outOfStock')}
         </Button>
       </CardFooter>
     </Card>

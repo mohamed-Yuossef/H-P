@@ -1,0 +1,120 @@
+{
+  "header": {
+    "title": "برو بلمب",
+    "subtitle": "الإمداد المهني",
+    "search": "البحث عن أنابيب، صنابير، أدوات...",
+    "account": "الحساب",
+    "cart": "السلة",
+    "freeShipping": "شحن مجاني على طلبات 50 دولار+",
+    "professionalGrade": "جودة احترافية",
+    "sameDayShipping": "شحن في نفس اليوم",
+    "contact": "اتصل بنا",
+    "call": "اتصل: (555) 123-4567",
+    "allProducts": "جميع المنتجات"
+  },
+  "navigation": {
+    "pipesAndFittings": "الأنابيب والوصلات",
+    "faucetsAndFixtures": "الصنابير والتركيبات",
+    "handTools": "الأدوات اليدوية",
+    "valvesAndControls": "الصمامات والتحكم",
+    "hardware": "الأجهزة"
+  },
+  "hero": {
+    "badge": "مستلزمات احترافية",
+    "title": "مستلزمات سباكة عالية الجودة لكل مشروع",
+    "description": "من الإصلاحات السكنية إلى التركيبات التجارية، نوفر الأدوات والمواد التي يثق بها المحترفون. تسوق مجموعتنا الشاملة من الأنابيب والوصلات والتركيبات والأدوات.",
+    "shopAllProducts": "تسوق جميع المنتجات",
+    "callForQuote": "اتصل للحصول على عرض سعر"
+  },
+  "categories": {
+    "title": "تسوق حسب الفئة",
+    "description": "اعثر على ما تحتاجه بالضبط لمشروع السباكة الخاص بك",
+    "pipesAndFittings": "الأنابيب والوصلات",
+    "faucetsAndFixtures": "الصنابير والتركيبات",
+    "handTools": "الأدوات اليدوية",
+    "valvesAndControls": "الصمامات والتحكم"
+  },
+  "featuredProducts": {
+    "title": "المنتجات المميزة",
+    "description": "اكتشف منتجاتنا الأعلى تقييماً والموثوقة من قبل المحترفين على الصعيد الوطني",
+    "viewAllProducts": "عرض جميع المنتجات"
+  },
+  "whyChooseUs": {
+    "title": "لماذا تختار برو بلمب؟",
+    "description": "نحن ملتزمون بتقديم أفضل المنتجات والخدمات في الصناعة",
+    "qualityGuarantee": "ضمان الجودة",
+    "qualityDescription": "جميع المنتجات مختبرة ومعتمدة لتلبية معايير الصناعة",
+    "fastDelivery": "توصيل سريع",
+    "deliveryDescription": "شحن في نفس اليوم متاح مع خيارات التوصيل في اليوم التالي",
+    "expertSupport": "دعم خبراء",
+    "supportDescription": "فريقنا من خبراء السباكة هنا لمساعدتك في أي أسئلة"
+  },
+  "products": {
+    "title": "مستلزمات السباكة المهنية",
+    "description": "تصفح مجموعتنا الكاملة من منتجات السباكة عالية الجودة",
+    "searchPlaceholder": "البحث عن المنتجات...",
+    "selectCategory": "اختر الفئة",
+    "selectBrand": "اختر العلامة التجارية",
+    "sortBy": "ترتيب حسب",
+    "nameAZ": "الاسم أ-ي",
+    "priceLowToHigh": "السعر: من الأقل إلى الأعلى",
+    "priceHighToLow": "السعر: من الأعلى إلى الأقل",
+    "highestRated": "الأعلى تقييماً",
+    "filters": "المرشحات",
+    "priceRange": "نطاق السعر",
+    "min": "الحد الأدنى",
+    "max": "الحد الأقصى",
+    "availability": "التوفر",
+    "inStockOnly": "المتوفر فقط",
+    "clearFilters": "مسح المرشحات",
+    "productsFound": "منتج موجود",
+    "noProductsFound": "لم يتم العثور على منتجات تطابق معاييرك.",
+    "clearAllFilters": "مسح جميع المرشحات"
+  },
+  "cart": {
+    "title": "سلة التسوق",
+    "empty": "سلتك فارغة",
+    "emptyDescription": "ابدأ التسوق لإضافة منتجات إلى سلتك",
+    "browseProducts": "تصفح المنتجات",
+    "items": "عناصر",
+    "item": "عنصر",
+    "subtotal": "المجموع الفرعي",
+    "shipping": "الشحن",
+    "free": "مجاني",
+    "tax": "الضريبة",
+    "total": "الإجمالي",
+    "addMoreForFreeShipping": "أضف {{amount}} أكثر للشحن المجاني",
+    "proceedToCheckout": "متابعة إلى الدفع",
+    "secureCheckout": "دفع آمن مدعوم بتشفير معايير الصناعة",
+    "clearCart": "مسح السلة",
+    "continueShopping": "متابعة التسوق"
+  },
+  "product": {
+    "addToCart": "إضافة إلى السلة",
+    "outOfStock": "غير متوفر",
+    "featured": "مميز",
+    "off": "خصم"
+  },
+  "footer": {
+    "description": "شريكك الموثوق للمستلزمات المهنية للسباكة والحلول الخبيرة.",
+    "quickLinks": "روابط سريعة",
+    "categories": "الفئات",
+    "customerService": "خدمة العملاء",
+    "aboutUs": "من نحن",
+    "contactUs": "اتصل بنا",
+    "shippingInfo": "معلومات الشحن",
+    "returns": "المرتجعات",
+    "faq": "الأسئلة الشائعة",
+    "support": "الدعم",
+    "followUs": "تابعنا",
+    "allRightsReserved": "جميع الحقوق محفوظة."
+  },
+  "common": {
+    "loading": "جارٍ التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "addedToCart": "تمت الإضافة إلى السلة!",
+    "allCategories": "جميع الفئات",
+    "allBrands": "جميع العلامات التجارية"
+  }
+}
