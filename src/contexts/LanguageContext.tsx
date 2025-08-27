@@ -18,7 +18,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const setLanguage = (lang: string) => {
     setLanguageState(lang);
-    i18n.changeLanguage(lang);
+    
+    // Check if i18n is ready before calling changeLanguage
+    if (i18n && i18n.changeLanguage) {
+      i18n.changeLanguage(lang);
+    }
+    
     localStorage.setItem('language', lang);
     setIsRTL(lang === 'ar');
     
@@ -32,8 +37,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = language;
     
-    // Initialize i18n language if different
-    if (i18n.language !== language) {
+    // Initialize i18n language if different and i18n is ready
+    if (i18n && i18n.changeLanguage && i18n.language !== language) {
       i18n.changeLanguage(language);
     }
   }, []); // Empty dependency array to run only once

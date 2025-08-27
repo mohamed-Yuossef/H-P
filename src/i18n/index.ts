@@ -1,16 +1,29 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-const resources = {
-  en: {
-    translation: {}
-  },
-  ar: {
-    translation: {}
-  }
-};
+// Initialize i18n synchronously with default resources
+i18n
+  .use(initReactI18next)
+  .init({
+    resources: {
+      en: {
+        translation: {}
+      },
+      ar: {
+        translation: {}
+      }
+    },
+    lng: localStorage.getItem('language') || 'en',
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false
+    },
+    react: {
+      useSuspense: false
+    }
+  });
 
-// Function to load translation files
+// Load translations asynchronously after initialization
 const loadTranslations = async () => {
   try {
     const [enResponse, arResponse] = await Promise.all([
@@ -18,37 +31,20 @@ const loadTranslations = async () => {
       fetch('/locales/ar.json')
     ]);
     
-    resources.en.translation = await enResponse.json();
-    resources.ar.translation = await arResponse.json();
+    const enTranslations = await enResponse.json();
+    const arTranslations = await arResponse.json();
     
-    return resources;
+    // Add resources to the already initialized i18n instance
+    i18n.addResourceBundle('en', 'translation', enTranslations, true, true);
+    i18n.addResourceBundle('ar', 'translation', arTranslations, true, true);
+    
+    console.log('Translations loaded successfully');
   } catch (error) {
     console.error('Failed to load translations:', error);
-    return resources;
   }
 };
 
-const initI18n = async () => {
-  const loadedResources = await loadTranslations();
-  
-  i18n
-    .use(initReactI18next)
-    .init({
-      resources: loadedResources,
-      lng: localStorage.getItem('language') || 'en',
-      fallbackLng: 'en',
-      interpolation: {
-        escapeValue: false
-      },
-      react: {
-        useSuspense: false
-      }
-    });
-
-  return i18n;
-};
-
-// Initialize and export
-initI18n();
+// Load translations after i18n is initialized
+loadTranslations();
 
 export default i18n;
