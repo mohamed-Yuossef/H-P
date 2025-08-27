@@ -7,7 +7,6 @@ import { Link } from "react-router-dom";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { useCart } from "@/contexts/CartContext";
 import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
 const Header = () => {
@@ -71,7 +70,6 @@ const Header = () => {
             </Button>
             
             <div className="hidden sm:flex items-center space-x-2">
-              <LanguageSwitcher />
               <ThemeToggle />
             </div>
             
@@ -102,7 +100,6 @@ const Header = () => {
               <SheetContent side="right" className="w-[300px] sm:w-[400px]">
                 <nav className="flex flex-col space-y-4 mt-8">
                   <div className="flex flex-col space-y-2 mb-6">
-                    <LanguageSwitcher />
                     <ThemeToggle />
                   </div>
                   

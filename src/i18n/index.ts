@@ -1,20 +1,17 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-// Initialize i18n synchronously with default resources
+// Initialize i18n with Arabic only
 i18n
   .use(initReactI18next)
   .init({
     resources: {
-      en: {
-        translation: {}
-      },
       ar: {
         translation: {}
       }
     },
-    lng: localStorage.getItem('language') || 'en',
-    fallbackLng: 'en',
+    lng: 'ar',
+    fallbackLng: 'ar',
     interpolation: {
       escapeValue: false
     },
@@ -23,24 +20,18 @@ i18n
     }
   });
 
-// Load translations asynchronously after initialization
+// Load Arabic translations only
 const loadTranslations = async () => {
   try {
-    const [enResponse, arResponse] = await Promise.all([
-      fetch('/locales/en.json'),
-      fetch('/locales/ar.json')
-    ]);
-    
-    const enTranslations = await enResponse.json();
+    const arResponse = await fetch('/locales/ar.json');
     const arTranslations = await arResponse.json();
     
-    // Add resources to the already initialized i18n instance
-    i18n.addResourceBundle('en', 'translation', enTranslations, true, true);
+    // Add Arabic resources to the initialized i18n instance
     i18n.addResourceBundle('ar', 'translation', arTranslations, true, true);
     
-    console.log('Translations loaded successfully');
+    console.log('Arabic translations loaded successfully');
   } catch (error) {
-    console.error('Failed to load translations:', error);
+    console.error('Failed to load Arabic translations:', error);
   }
 };
 
