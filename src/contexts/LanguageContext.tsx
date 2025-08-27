@@ -11,7 +11,9 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { i18n } = useTranslation();
-  const [language, setLanguageState] = useState(i18n.language || 'en');
+  const [language, setLanguageState] = useState(() => {
+    return localStorage.getItem('language') || i18n.language || 'en';
+  });
   const [isRTL, setIsRTL] = useState(language === 'ar');
 
   const setLanguage = (lang: string) => {
@@ -29,7 +31,12 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     // Set initial document direction
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = language;
-  }, [language]);
+    
+    // Initialize i18n language if different
+    if (i18n.language !== language) {
+      i18n.changeLanguage(language);
+    }
+  }, []); // Empty dependency array to run only once
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, isRTL }}>
