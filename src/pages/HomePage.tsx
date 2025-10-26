@@ -7,93 +7,103 @@ import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-plumbing.jpg";
 import productsData from "@/data/products.json";
 
-// Get featured products from JSON data
-const featuredProducts = productsData.filter(product => product.featured);
+// استخراج المنتجات المميزة من البيانات
+const featuredProducts = productsData.filter((product) => product.featured);
 
 const HomePage = () => {
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
+      {/* قسم الهيرو */}
       <section className="relative bg-gradient-hero text-primary-foreground py-20 lg:py-32 overflow-hidden">
+        {/* صورة الهيرو */}
         <div className="absolute inset-0 opacity-20">
-          <img 
-            src={heroImage} 
-            alt="Professional plumbing supplies" 
+          <img
+            src={heroImage}
+            alt="Professional plumbing supplies"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-hero/90"></div>
+        <div className="absolute  inset-0 bg-gradient-hero/90"></div>
         <div className="container mx-auto px-4 relative z-10">
           <div className="max-w-3xl">
             <Badge className="mb-4 bg-primary-foreground/20 text-primary-foreground border-primary-foreground/30">
-              Professional Grade Supplies
+              مستلزمات احترافية
             </Badge>
             <h1 className="text-4xl lg:text-6xl font-bold mb-6 leading-tight">
-              Quality Plumbing Supplies for Every Project
+              أفضل مستلزمات السباكة لكل مشروع
             </h1>
             <p className="text-xl mb-8 text-primary-foreground/90 leading-relaxed">
-              From residential repairs to commercial installations, we provide the tools and materials 
-              that professionals trust. Shop our comprehensive selection of pipes, fittings, fixtures, and tools.
+              من الإصلاحات المنزلية إلى التركيبات التجارية، نوفر الأدوات والمواد
+              التي يثق بها المحترفون. تصفح مجموعتنا الشاملة من الأنابيب والوصلات
+              والأدوات.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/products">
-                <Button size="lg" variant="secondary" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90">
-                  Shop All Products
+                <Button
+                  size="lg"
+                  variant="secondary"
+                  className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
+                >
+                  تسوق كل المنتجات
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
-              <Button size="lg" variant="outline" className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
+              <Button
+                size="lg"
+                variant="outline"
+                className="text-blue-500 dark:text-white border-primary-foreground/30  hover:bg-primary-foreground/10"
+              >
                 <Phone className="mr-2 h-5 w-5" />
-                Call for Quote
+                اتصل للحصول على عرض سعر
               </Button>
             </div>
           </div>
         </div>
-        
-        {/* Trust Indicators */}
-        <div className="absolute bottom-8 left-0 right-0">
+
+        {/* مؤشرات الثقة */}
+        <div className="absolute md:bottom-8 left-0 right-0">
           <div className="container mx-auto px-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+            <div className="md:grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
               <div className="flex items-center justify-center space-x-2">
-                <Truck className="h-5 w-5" />
-                <span className="text-sm">Free Shipping on $50+</span>
+                <Truck className="md:h-5 md:w-5" />
+                <span className="text-sm">شحن مجاني للطلبات فوق 50$</span>
               </div>
               <div className="flex items-center justify-center space-x-2">
                 <Shield className="h-5 w-5" />
-                <span className="text-sm">Professional Grade Quality</span>
+                <span className="text-sm">جودة احترافية مضمونة</span>
               </div>
               <div className="flex items-center justify-center space-x-2">
                 <Clock className="h-5 w-5" />
-                <span className="text-sm">Same-Day Shipping</span>
+                <span className="text-sm">شحن في نفس اليوم</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Category Grid */}
+      {/* شبكة التصنيفات */}
       <CategoryGrid />
 
-      {/* Featured Products */}
+      {/* المنتجات المميزة */}
       <section className="py-16 bg-muted/30">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Featured Products</h2>
+            <h2 className="text-3xl font-bold mb-4">منتجات مميزة</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Discover our top-rated products trusted by professionals nationwide
+              اكتشف أفضل منتجاتنا الموثوقة من قبل المحترفين في جميع أنحاء البلاد
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
             {featuredProducts.map((product) => (
               <ProductCard key={product.id} {...product} />
             ))}
           </div>
-          
+
           <div className="text-center">
             <Link to="/products">
               <Button variant="outline" size="lg">
-                View All Products
+                عرض كل المنتجات
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
@@ -101,44 +111,44 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Why Choose Us */}
+      {/* لماذا تختارنا */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">Why Choose ProPlumb?</h2>
+            <h2 className="text-3xl font-bold mb-4">لماذا تختار ProPlumb؟</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              We're committed to providing the best products and service in the industry
+              نحن ملتزمون بتقديم أفضل المنتجات والخدمات في المجال
             </p>
           </div>
-          
+
           <div className="grid md:grid-cols-3 gap-8">
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="h-8 w-8 text-primary-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Quality Guarantee</h3>
+              <h3 className="text-xl font-semibold mb-2">ضمان الجودة</h3>
               <p className="text-muted-foreground">
-                All products are tested and certified to meet industry standards
+                جميع المنتجات مختبرة ومعتمدة وفقًا للمعايير الصناعية
               </p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <Truck className="h-8 w-8 text-primary-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Fast Delivery</h3>
+              <h3 className="text-xl font-semibold mb-2">توصيل سريع</h3>
               <p className="text-muted-foreground">
-                Same-day shipping available with next-day delivery options
+                شحن في نفس اليوم مع خيارات التوصيل في اليوم التالي
               </p>
             </div>
-            
+
             <div className="text-center">
               <div className="w-16 h-16 bg-gradient-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <Phone className="h-8 w-8 text-primary-foreground" />
               </div>
-              <h3 className="text-xl font-semibold mb-2">Expert Support</h3>
+              <h3 className="text-xl font-semibold mb-2">دعم الخبراء</h3>
               <p className="text-muted-foreground">
-                Our team of plumbing professionals is here to help with any questions
+                فريقنا من محترفي السباكة جاهز لمساعدتك في أي استفسار
               </p>
             </div>
           </div>

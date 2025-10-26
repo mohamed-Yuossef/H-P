@@ -6,16 +6,23 @@ const Footer = () => {
     <footer className="bg-muted/30 border-t mt-20">
       <div className="container mx-auto px-4 py-12">
         <div className="grid md:grid-cols-4 gap-8">
-          {/* Company Info */}
+          {/* معلومات الشركة */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-primary rounded-lg flex items-center justify-center text-primary-foreground font-bold">
-                P
-              </div>
-              <span className="font-bold text-lg">ProPlumb</span>
+             <Link to="/" className="flex items-center space-x-2">
+            <div className="w-8 h-8 md:w-10 md:h-10 bg-gradient-primary rounded-lg flex items-center justify-center text-primary-foreground font-bold text-lg md:text-xl">
+              H  P
             </div>
+            <div className="hidden sm:block">
+              <h1 className="px-3 text-lg md:text-xl font-bold text-foreground">
+              المصري
+              </h1>
+              <p className="px-3 py-1 text-xs text-muted-foreground">
+                مستلزمات السباكة الاحترافية
+              </p>
+            </div>
+          </Link>
             <p className="text-sm text-muted-foreground">
-              Your trusted partner for professional plumbing supplies. Quality products for contractors and DIY enthusiasts.
+              شريكك الموثوق لمستلزمات السباكة الاحترافية. منتجات عالية الجودة للمقاولين والهواة.
             </p>
             <div className="flex space-x-4">
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
@@ -25,77 +32,77 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* روابط سريعة */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Quick Links</h3>
+            <h3 className="font-semibold">روابط سريعة</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/products" className="text-muted-foreground hover:text-foreground transition-colors">
-                  All Products
+                  جميع المنتجات
                 </Link>
               </li>
               <li>
                 <Link to="/products/pipes" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Pipes & Fittings
+                  أنابيب ووصلات
                 </Link>
               </li>
               <li>
                 <Link to="/products/faucets" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Faucets & Fixtures
+                  حنفيات وتركيبات
                 </Link>
               </li>
               <li>
                 <Link to="/products/tools" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Hand Tools
+                  أدوات يدوية
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Customer Service */}
+          {/* خدمة العملاء */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Customer Service</h3>
+            <h3 className="font-semibold">خدمة العملاء</h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link to="/contact" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Contact Us
+                  اتصل بنا
                 </Link>
               </li>
               <li>
                 <Link to="/shipping" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Shipping Info
+                  معلومات الشحن
                 </Link>
               </li>
               <li>
                 <Link to="/returns" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Returns & Exchanges
+                  الاسترجاع والاستبدال
                 </Link>
               </li>
               <li>
                 <Link to="/warranty" className="text-muted-foreground hover:text-foreground transition-colors">
-                  Warranty
+                  الضمان
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Store Hours */}
+          {/* ساعات العمل */}
           <div className="space-y-4">
-            <h3 className="font-semibold">Store Hours</h3>
+            <h3 className="font-semibold">ساعات العمل</h3>
             <div className="space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center space-x-2">
                 <Clock className="h-4 w-4" />
                 <div>
-                  <p>Mon-Fri: 7:00 AM - 7:00 PM</p>
-                  <p>Saturday: 8:00 AM - 6:00 PM</p>
-                  <p>Sunday: 9:00 AM - 5:00 PM</p>
+                  <p>الاثنين-الجمعة: 7:00 صباحاً - 7:00 مساءً</p>
+                  <p>السبت: 8:00 صباحاً - 6:00 مساءً</p>
+                  <p>الأحد: 9:00 صباحاً - 5:00 مساءً</p>
                 </div>
               </div>
               <div className="flex items-start space-x-2 mt-4">
                 <MapPin className="h-4 w-4 mt-0.5" />
                 <div>
-                  <p>123 Industrial Way</p>
-                  <p>Commerce City, ST 12345</p>
+                  <p>123 طريق الصناعة</p>
+                  <p>مدينة التجارة، ST 12345</p>
                 </div>
               </div>
             </div>
@@ -103,7 +110,7 @@ const Footer = () => {
         </div>
 
         <div className="border-t mt-8 pt-8 text-center text-sm text-muted-foreground">
-          <p>&copy; 2024 ProPlumb Professional Supply. All rights reserved.</p>
+          <p>&copy; 2024 بروبلومب لمستلزمات السباكة الاحترافية. جميع الحقوق محفوظة.</p>
         </div>
       </div>
     </footer>

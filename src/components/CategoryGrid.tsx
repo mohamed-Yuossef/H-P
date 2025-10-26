@@ -19,52 +19,52 @@ interface Category {
 const categories: Category[] = [
   {
     id: "1",
-    name: "Pipes & Fittings",
-    description: "PVC, copper, steel pipes and all fittings",
+    name: "أنابيب ووصلات",
+    description: "أنابيب PVC، نحاس، حديد وجميع الوصلات",
     image: categoryPipes,
     productCount: 245,
-    slug: "pipes"
+    slug: "pipes",
   },
   {
-    id: "2", 
-    name: "Faucets & Fixtures",
-    description: "Kitchen and bathroom faucets, fixtures",
+    id: "2",
+    name: "حنفيات وتركيبات",
+    description: "حنفيات المطبخ والحمام وجميع التركيبات",
     image: categoryFaucets,
     productCount: 156,
-    slug: "faucets"
+    slug: "faucets",
   },
   {
     id: "3",
-    name: "Hand Tools",
-    description: "Professional plumbing tools and equipment",
+    name: "أدوات يدوية",
+    description: "أدوات ومعدات سباكة احترافية",
     image: categoryTools,
     productCount: 89,
-    slug: "tools"
+    slug: "tools",
   },
   {
     id: "4",
-    name: "Valves & Controls",
-    description: "Shut-off valves, pressure regulators",
+    name: "صمامات وتحكم",
+    description: "صمامات الإغلاق ومنظمات الضغط",
     image: categoryValves,
     productCount: 78,
-    slug: "valves"
+    slug: "valves",
   },
   {
     id: "5",
-    name: "Hardware & Fasteners",
-    description: "Bolts, screws, brackets, and mounting hardware",
+    name: "عدد ومثبتات",
+    description: "مسامير، براغي، حوامل ومثبتات",
     image: "/placeholder.svg",
     productCount: 134,
-    slug: "hardware"
+    slug: "hardware",
   },
   {
     id: "6",
-    name: "Safety Equipment",
-    description: "Protective gear and safety equipment",
+    name: "معدات السلامة",
+    description: "معدات الحماية والسلامة المهنية",
     image: "/placeholder.svg",
     productCount: 45,
-    slug: "safety"
-  }
+    slug: "safety",
+  },
 ];
 
 const CategoryGrid = () => {
@@ -72,12 +72,12 @@ const CategoryGrid = () => {
     <section className="py-16">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold mb-4">Shop by Category</h2>
+          <h2 className="text-3xl font-bold mb-4">تسوق حسب التصنيف</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Find exactly what you need from our comprehensive selection of professional plumbing supplies
+            ابحث عن ما تحتاجه من مجموعتنا الشاملة لمستلزمات السباكة الاحترافية
           </p>
         </div>
-        
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {categories.map((category) => (
             <Link key={category.id} to={`/products/${category.slug}`}>
@@ -90,10 +90,10 @@ const CategoryGrid = () => {
                       className="w-full h-40 object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <Badge className="absolute top-3 right-3 bg-background/90 text-foreground">
-                      {category.productCount} items
+                      {category.productCount} منتج
                     </Badge>
                   </div>
-                  
+
                   <div className="p-6">
                     <h3 className="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">
                       {category.name}
@@ -102,7 +102,7 @@ const CategoryGrid = () => {
                       {category.description}
                     </p>
                     <div className="flex items-center text-primary group-hover:text-primary-hover transition-colors">
-                      <span className="text-sm font-medium">Shop Now</span>
+                      <span className="text-sm font-medium">تسوق الآن</span>
                       <ArrowRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </div>

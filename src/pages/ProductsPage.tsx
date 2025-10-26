@@ -1,57 +1,75 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Search, Filter, Grid3X3, List, SlidersHorizontal } from "lucide-react";
+import { Search, Grid3X3, List, SlidersHorizontal } from "lucide-react";
 import ProductCard from "@/components/ProductCard";
 import productsData from "@/data/products.json";
 
-// Use products from JSON data
+// المنتجات من ملف البيانات
 const allProducts = productsData;
 
 const categories = [
-  "All Categories",
-  "Pipes & Fittings", 
-  "Faucets & Fixtures",
-  "Hand Tools",
-  "Valves & Controls",
-  "Hardware & Fasteners",
-  "Safety Equipment"
+  "كل التصنيفات",
+  "أنابيب ووصلات",
+  "حنفيات وتركيبات",
+  "أدوات يدوية",
+  "صمامات وتحكم",
+  "عدد ومثبتات",
+  "معدات السلامة",
 ];
 
 const brands = [
-  "All Brands",
-  "ProFlow",
-  "AquaMax",
-  "PipeMaster",
-  "FlowTech",
-  "HydroPro"
+  "كل العلامات التجارية",
+  "برو فلو",
+  "أكوا ماكس",
+  "بايب ماستر",
+  "فلو تك",
+  "هيدرو برو",
 ];
 
 const ProductsPage = () => {
   const [products] = useState(allProducts);
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("All Categories");
-  const [selectedBrand, setSelectedBrand] = useState("All Brands");
+  const [selectedCategory, setSelectedCategory] = useState("كل التصنيفات");
+  const [selectedBrand, setSelectedBrand] = useState("كل العلامات التجارية");
   const [sortBy, setSortBy] = useState("name");
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [showFilters, setShowFilters] = useState(false);
   const [priceRange, setPriceRange] = useState({ min: "", max: "" });
   const [inStockOnly, setInStockOnly] = useState(false);
 
-  const filteredProducts = products.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         product.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = selectedCategory === "All Categories" || product.category === selectedCategory;
-    const matchesBrand = selectedBrand === "All Brands" || product.brand === selectedBrand;
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch =
+      product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      product.description.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      selectedCategory === "كل التصنيفات" ||
+      product.category === selectedCategory;
+    const matchesBrand =
+      selectedBrand === "كل العلامات التجارية" ||
+      product.brand === selectedBrand;
     const matchesStock = !inStockOnly || product.inStock;
-    const matchesPrice = (!priceRange.min || product.price >= parseFloat(priceRange.min)) &&
-                        (!priceRange.max || product.price <= parseFloat(priceRange.max));
-    
-    return matchesSearch && matchesCategory && matchesBrand && matchesStock && matchesPrice;
+    const matchesPrice =
+      (!priceRange.min || product.price >= parseFloat(priceRange.min)) &&
+      (!priceRange.max || product.price <= parseFloat(priceRange.max));
+
+    return (
+      matchesSearch &&
+      matchesCategory &&
+      matchesBrand &&
+      matchesStock &&
+      matchesPrice
+    );
   });
 
   const sortedProducts = [...filteredProducts].sort((a, b) => {
@@ -69,35 +87,40 @@ const ProductsPage = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background transition-colors">
       <div className="container mx-auto px-4 py-8">
-        {/* Header */}
+        {/* العنوان */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Professional Plumbing Supplies</h1>
+          <h1 className="text-3xl font-bold mb-2 text-foreground">
+            مستلزمات السباكة الاحترافية
+          </h1>
           <p className="text-muted-foreground">
-            Browse our complete selection of quality plumbing products
+            تصفح مجموعتنا الكاملة من منتجات السباكة عالية الجودة
           </p>
         </div>
 
-        {/* Search and Filters */}
+        {/* البحث والفلاتر */}
         <div className="mb-8 space-y-4">
           <div className="flex flex-col lg:flex-row gap-4">
-            {/* Search */}
+            {/* البحث */}
             <div className="flex-1 relative">
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
                 type="search"
-                placeholder="Search products..."
+                placeholder="ابحث عن المنتجات..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                className="pl-10 bg-muted/50 border-muted focus:bg-background text-foreground"
               />
             </div>
 
-            {/* Category Filter */}
-            <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-              <SelectTrigger className="w-full lg:w-48">
-                <SelectValue placeholder="Select category" />
+            {/* تصفية التصنيف */}
+            <Select
+              value={selectedCategory}
+              onValueChange={setSelectedCategory}
+            >
+              <SelectTrigger className="w-full lg:w-48 bg-muted/50 border-muted text-foreground">
+                <SelectValue placeholder="اختر التصنيف" />
               </SelectTrigger>
               <SelectContent>
                 {categories.map((category) => (
@@ -108,10 +131,10 @@ const ProductsPage = () => {
               </SelectContent>
             </Select>
 
-            {/* Brand Filter */}
+            {/* تصفية العلامة التجارية */}
             <Select value={selectedBrand} onValueChange={setSelectedBrand}>
-              <SelectTrigger className="w-full lg:w-48">
-                <SelectValue placeholder="Select brand" />
+              <SelectTrigger className="w-full lg:w-48 bg-muted/50 border-muted text-foreground">
+                <SelectValue placeholder="اختر العلامة التجارية" />
               </SelectTrigger>
               <SelectContent>
                 {brands.map((brand) => (
@@ -122,25 +145,26 @@ const ProductsPage = () => {
               </SelectContent>
             </Select>
 
-            {/* Sort */}
+            {/* ترتيب */}
             <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-full lg:w-48">
-                <SelectValue placeholder="Sort by" />
+              <SelectTrigger className="w-full lg:w-48 bg-muted/50 border-muted text-foreground">
+                <SelectValue placeholder="ترتيب حسب" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="name">Name A-Z</SelectItem>
-                <SelectItem value="price-low">Price: Low to High</SelectItem>
-                <SelectItem value="price-high">Price: High to Low</SelectItem>
-                <SelectItem value="rating">Highest Rated</SelectItem>
+                <SelectItem value="name">الاسم من أ إلى ي</SelectItem>
+                <SelectItem value="price-low">السعر: الأقل أولاً</SelectItem>
+                <SelectItem value="price-high">السعر: الأعلى أولاً</SelectItem>
+                <SelectItem value="rating">الأعلى تقييماً</SelectItem>
               </SelectContent>
             </Select>
 
-            {/* View Toggle */}
-            <div className="flex border rounded-lg p-1">
+            {/* عرض الشبكة أو القائمة */}
+            <div className="flex gap-2 border rounded-lg p-1 bg-muted/50">
               <Button
                 variant={viewMode === "grid" ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setViewMode("grid")}
+                className="dark:text-white text-black bg-transparent"
               >
                 <Grid3X3 className="h-4 w-4" />
               </Button>
@@ -148,75 +172,103 @@ const ProductsPage = () => {
                 variant={viewMode === "list" ? "default" : "ghost"}
                 size="sm"
                 onClick={() => setViewMode("list")}
+                className="text-foreground"
               >
                 <List className="h-4 w-4" />
               </Button>
             </div>
 
-            {/* Filters Toggle */}
+            {/* زر إظهار الفلاتر */}
             <Button
               variant="outline"
               onClick={() => setShowFilters(!showFilters)}
-              className="lg:hidden"
+              className="lg:hidden text-foreground border-muted"
             >
               <SlidersHorizontal className="h-4 w-4 mr-2" />
-              Filters
+              فلاتر
             </Button>
           </div>
 
-          {/* Advanced Filters */}
+          {/* الفلاتر المتقدمة */}
           {(showFilters || window.innerWidth >= 1024) && (
-            <Card>
+            <Card className="bg-muted/40 border-muted">
               <CardHeader>
-                <CardTitle className="text-lg">Filters</CardTitle>
+                <CardTitle className="text-lg text-foreground">
+                  الفلاتر
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {/* Price Range */}
+                  {/* نطاق السعر */}
                   <div>
-                    <label className="text-sm font-medium mb-2 block">Price Range</label>
+                    <label className="text-sm font-medium mb-2 block text-foreground">
+                      نطاق السعر
+                    </label>
                     <div className="flex space-x-2">
                       <Input
                         type="number"
-                        placeholder="Min"
+                        placeholder="الأقل"
                         value={priceRange.min}
-                        onChange={(e) => setPriceRange(prev => ({ ...prev, min: e.target.value }))}
+                        onChange={(e) =>
+                          setPriceRange((prev) => ({
+                            ...prev,
+                            min: e.target.value,
+                          }))
+                        }
+                        className="bg-muted/50 border-muted text-foreground"
                       />
                       <Input
                         type="number"
-                        placeholder="Max"
+                        placeholder="الأعلى"
                         value={priceRange.max}
-                        onChange={(e) => setPriceRange(prev => ({ ...prev, max: e.target.value }))}
+                        onChange={(e) =>
+                          setPriceRange((prev) => ({
+                            ...prev,
+                            max: e.target.value,
+                          }))
+                        }
+                        className="bg-muted/50 border-muted text-foreground"
                       />
                     </div>
                   </div>
 
-                  {/* Stock Filter */}
+                  {/* التوفر في المخزون */}
                   <div>
-                    <label className="text-sm font-medium mb-2 block">Availability</label>
+                    <label className="text-sm font-medium mb-2 block text-foreground">
+                      التوفر
+                    </label>
                     <div className="flex items-center space-x-2">
                       <Checkbox
                         id="inStock"
                         checked={inStockOnly}
-                        onCheckedChange={(checked) => setInStockOnly(checked as boolean)}
+                        onCheckedChange={(checked) =>
+                          setInStockOnly(checked as boolean)
+                        }
+                        className="border-muted"
                       />
-                      <label htmlFor="inStock" className="text-sm">In stock only</label>
+                      <label
+                        htmlFor="inStock"
+                        className="text-sm text-foreground"
+                      >
+                        متوفر فقط
+                      </label>
                     </div>
                   </div>
 
-                  {/* Clear Filters */}
+                  {/* زر مسح الفلاتر */}
                   <div className="flex items-end">
                     <Button
                       variant="outline"
                       onClick={() => {
                         setSearchTerm("");
-                        setSelectedCategory("All Categories");
-                        setSelectedBrand("All Brands");
+                        setSelectedCategory("كل التصنيفات");
+                        setSelectedBrand("كل العلامات التجارية");
                         setPriceRange({ min: "", max: "" });
                         setInStockOnly(false);
                       }}
+                      className="text-foreground border-muted"
                     >
-                      Clear Filters
+                      مسح الفلاتر
                     </Button>
                   </div>
                 </div>
@@ -225,23 +277,26 @@ const ProductsPage = () => {
           )}
         </div>
 
-        {/* Results */}
+        {/* النتائج */}
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <span className="text-sm text-muted-foreground">
-              {sortedProducts.length} products found
+              {sortedProducts.length} منتج تم العثور عليه
             </span>
-            {selectedCategory !== "All Categories" && (
+            {selectedCategory !== "كل التصنيفات" && (
               <Badge variant="secondary">{selectedCategory}</Badge>
             )}
           </div>
         </div>
 
-        {/* Products Grid */}
-        <div className={viewMode === "grid" 
-          ? "grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" 
-          : "space-y-4"
-        }>
+        {/* شبكة المنتجات */}
+        <div
+          className={
+            viewMode === "grid"
+              ? "grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+              : "space-y-4"
+          }
+        >
           {sortedProducts.map((product) => (
             <ProductCard key={product.id} {...product} />
           ))}
@@ -249,19 +304,21 @@ const ProductsPage = () => {
 
         {sortedProducts.length === 0 && (
           <div className="text-center py-12">
-            <p className="text-muted-foreground text-lg">No products found matching your criteria.</p>
+            <p className="text-muted-foreground text-lg">
+              لا توجد منتجات مطابقة للبحث أو الفلاتر.
+            </p>
             <Button
               variant="outline"
-              className="mt-4"
+              className="mt-4 text-foreground border-muted"
               onClick={() => {
                 setSearchTerm("");
-                setSelectedCategory("All Categories");
-                setSelectedBrand("All Brands");
+                setSelectedCategory("كل التصنيفات");
+                setSelectedBrand("كل العلامات التجارية");
                 setPriceRange({ min: "", max: "" });
                 setInStockOnly(false);
               }}
             >
-              Clear all filters
+              مسح جميع الفلاتر
             </Button>
           </div>
         )}
